@@ -1,0 +1,572 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Selling Without a Tie",
+		"description": "Free workshop landing page and blog",
+		"author": "MVP Team Pro"
+	},
+	"settings": {
+		"title": "Selling Without a Tie",
+		"tagline": "Give Your Knowledge a Job."
+	},
+	"collections": [
+		{
+			"slug": "site_info",
+			"label": "Site Settings",
+			"labelSingular": "Site Settings",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "site_name",
+					"label": "Site name",
+					"type": "string"
+				},
+				{
+					"slug": "footer_blurb",
+					"label": "Footer blurb",
+					"type": "string"
+				},
+				{
+					"slug": "copyright",
+					"label": "Copyright",
+					"type": "string"
+				},
+				{
+					"slug": "blog_title",
+					"label": "Blog title",
+					"type": "string"
+				},
+				{
+					"slug": "blog_intro",
+					"label": "Blog intro",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "workshop",
+			"label": "Workshop Page",
+			"labelSingular": "Workshop Page",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title (admin only)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "seo_title",
+					"label": "Browser tab and search title",
+					"type": "string"
+				},
+				{
+					"slug": "seo_description",
+					"label": "Search and share description",
+					"type": "text"
+				},
+				{
+					"slug": "event_date",
+					"label": "Event date (shown as typed, e.g. Friday, December 18, 2026)",
+					"type": "string"
+				},
+				{
+					"slug": "event_time",
+					"label": "Start time with ET (e.g. 11:00 AM ET)",
+					"type": "string"
+				},
+				{
+					"slug": "event_format",
+					"label": "Format (e.g. Live on Zoom)",
+					"type": "string"
+				},
+				{
+					"slug": "event_duration",
+					"label": "Duration (e.g. 90 minutes)",
+					"type": "string"
+				},
+				{
+					"slug": "seat_limit",
+					"label": "Seat limit (number only; leave empty to hide the seats line)",
+					"type": "string"
+				},
+				{
+					"slug": "registration_url",
+					"label": "Registration link (GHL form or page). Every Reserve button goes here",
+					"type": "string"
+				},
+				{
+					"slug": "registration_pending_note",
+					"label": "Note shown while no registration link is set",
+					"type": "string"
+				},
+				{
+					"slug": "cta_label",
+					"label": "Button label (all Reserve buttons)",
+					"type": "string"
+				},
+				{
+					"slug": "hero_eyebrow",
+					"label": "Hero eyebrow",
+					"type": "string"
+				},
+				{
+					"slug": "hero_kicker",
+					"label": "Hero kicker",
+					"type": "string"
+				},
+				{
+					"slug": "hero_title",
+					"label": "Hero title",
+					"type": "string"
+				},
+				{
+					"slug": "hero_title_accent",
+					"label": "Hero title, blue part",
+					"type": "string"
+				},
+				{
+					"slug": "hero_subhead",
+					"label": "Hero subhead",
+					"type": "string"
+				},
+				{
+					"slug": "hero_text",
+					"label": "Hero text",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "paragraph",
+								"label": "Paragraph",
+								"type": "text"
+							}
+						]
+					}
+				},
+				{
+					"slug": "hero_image",
+					"label": "Hero portrait path",
+					"type": "string"
+				},
+				{
+					"slug": "hero_image_alt",
+					"label": "Hero image alt",
+					"type": "string"
+				},
+				{
+					"slug": "outcome_title",
+					"label": "Outcome title",
+					"type": "string"
+				},
+				{
+					"slug": "outcome_title_accent",
+					"label": "Outcome title, blue part",
+					"type": "string"
+				},
+				{
+					"slug": "outcome_text",
+					"label": "Outcome text",
+					"type": "text"
+				},
+				{
+					"slug": "seat_limit_text",
+					"label": "Seats line ({seats} is replaced by the seat limit)",
+					"type": "string"
+				},
+				{
+					"slug": "plan_title",
+					"label": "Plan title",
+					"type": "string"
+				},
+				{
+					"slug": "plan_items",
+					"label": "Plan items",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "heading",
+								"label": "Heading",
+								"type": "string"
+							},
+							{
+								"slug": "text",
+								"label": "Text",
+								"type": "text"
+							}
+						]
+					}
+				},
+				{
+					"slug": "bonus_eyebrow",
+					"label": "Bonus eyebrow",
+					"type": "string"
+				},
+				{
+					"slug": "bonus_title",
+					"label": "Bonus title",
+					"type": "string"
+				},
+				{
+					"slug": "bonus_text",
+					"label": "Bonus text",
+					"type": "text"
+				},
+				{
+					"slug": "bonus_image",
+					"label": "Bonus illustration path",
+					"type": "string"
+				},
+				{
+					"slug": "about_title",
+					"label": "About title",
+					"type": "string"
+				},
+				{
+					"slug": "about_text",
+					"label": "About paragraphs (*asterisks* make italics)",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "paragraph",
+								"label": "Paragraph",
+								"type": "text"
+							}
+						]
+					}
+				},
+				{
+					"slug": "closing_lead",
+					"label": "Closing lead",
+					"type": "text"
+				},
+				{
+					"slug": "closing_title",
+					"label": "Closing title",
+					"type": "string"
+				},
+				{
+					"slug": "closing_title_accent",
+					"label": "Closing title, blue part",
+					"type": "string"
+				}
+			]
+		},
+		{
+			"slug": "posts",
+			"label": "Blog Posts",
+			"labelSingular": "Blog Post",
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured image",
+					"type": "image"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Short summary",
+					"type": "text"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "footer",
+			"label": "Footer menu",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Workshop",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/blog"
+				},
+				{
+					"type": "custom",
+					"label": "MVP Team Pro",
+					"url": "https://mvpteampro.com",
+					"target": "_blank"
+				}
+			]
+		}
+	],
+	"content": {
+		"site_info": [
+			{
+				"id": "site-main",
+				"slug": "main",
+				"status": "published",
+				"data": {
+					"site_name": "Selling Without a Tie",
+					"footer_blurb": "A free workshop with Bryan Durkin, presented by MVP Team Pro.",
+					"copyright": "© 2026 MVP Team Pro and MVP Associates, LLC. All rights reserved.",
+					"blog_title": "Selling Without a Tie Blog",
+					"blog_intro": "Ideas on using what you already know to build authority, start sales conversations, and keep opportunities moving."
+				}
+			}
+		],
+		"workshop": [
+			{
+				"id": "workshop-main",
+				"slug": "selling-without-a-tie",
+				"status": "published",
+				"data": {
+					"title": "Selling Without a Tie",
+					"seo_title": "Selling Without a Tie | Free Workshop with Bryan Durkin",
+					"seo_description": "Use your expertise, your own voice, and a repeatable process to build authority, start sales conversations, and leave with your sales plan for 2027.",
+					"event_date": "Friday, December 18, 2026",
+					"event_time": "11:00 AM ET",
+					"event_format": "Live on Zoom",
+					"event_duration": "90 minutes",
+					"seat_limit": "",
+					"registration_url": "",
+					"registration_pending_note": "Registration opens soon. Check back here to reserve your seat.",
+					"cta_label": "Reserve My Free Seat",
+					"hero_eyebrow": "Selling Without a Tie",
+					"hero_kicker": "A free workshop with Bryan Durkin",
+					"hero_title": "Give Your Knowledge",
+					"hero_title_accent": "a Job.",
+					"hero_subhead": "Your best sales advantage is what you already know. It's time to put it to work.",
+					"hero_text": [
+						{
+							"paragraph": "This workshop is for business owners and experts who know their business cold but hate feeling like a salesperson."
+						},
+						{
+							"paragraph": "Use your expertise, your own voice, and a repeatable process to build authority, start sales conversations, and keep opportunities moving."
+						}
+					],
+					"hero_image": "/assets/photos/bryan-durkin.jpg",
+					"hero_image_alt": "Bryan Durkin, workshop host and founder of MVP Team Pro",
+					"outcome_title": "Leave with your sales plan",
+					"outcome_title_accent": "for 2027.",
+					"outcome_text": "Know who you'll go after, what you'll say, how you'll reach them, and how you'll follow through. You'll also decide who actually does the work, so the plan doesn't land back on your desk.",
+					"seat_limit_text": "Seats are limited to {seats}.",
+					"plan_title": "What goes into your plan",
+					"plan_items": [
+						{
+							"heading": "Your goals and priorities.",
+							"text": "What you want to achieve, which products or services you'll focus on, and the customers you want to reach."
+						},
+						{
+							"heading": "Your authority and message.",
+							"text": "What you want to be known for, and how to turn your experience and examples into something buyers find when they look you up."
+						},
+						{
+							"heading": "Your plan for starting conversations.",
+							"text": "How you'll use outreach, referrals, existing relationships, and useful content to connect with the right people."
+						},
+						{
+							"heading": "Your follow-up process.",
+							"text": "What happens after someone responds, asks a question, requests a proposal, or says they're interested, so no opportunity goes quiet."
+						},
+						{
+							"heading": "Who runs it.",
+							"text": "Quarterly priorities, weekly actions, and an honest look at what you should do yourself and what someone else should handle."
+						}
+					],
+					"bonus_eyebrow": "Bonus for attendees",
+					"bonus_title": "Free AI Visibility Leak Report",
+					"bonus_text": "Everyone who attends gets a free AI Visibility Leak Report. It shows what buyers find when they search for you on Google and in AI tools like ChatGPT, and where you're losing them.",
+					"bonus_image": "/assets/illustrations/ai-visibility-report.webp",
+					"about_title": "About Bryan",
+					"about_text": [
+						{
+							"paragraph": "Bryan Durkin started selling door to door at age 10 and has since sold more than $350 million in contracts. He wrote *Stuck on First: The 9 Positions of a Playoff Ready Business* and has built remote teams since 1997."
+						},
+						{
+							"paragraph": "Today he runs MVP Team Pro, which handles outreach, follow-up, and the work owners never get to, and Authority Hub, which turns what a company already knows into content people can actually find."
+						}
+					],
+					"closing_lead": "You've spent years learning your business. Now put that experience to work bringing in business.",
+					"closing_title": "Bring your experience. Leave with your sales plan",
+					"closing_title_accent": "for 2027."
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "post-workshop-announced",
+				"slug": "give-your-knowledge-a-job",
+				"status": "published",
+				"data": {
+					"title": "Give Your Knowledge a Job: a free workshop with Bryan Durkin",
+					"excerpt": "Your best sales advantage is what you already know. It's time to put it to work. Join Selling Without a Tie on Friday, December 18, 2026 and leave with your sales plan for 2027.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your best sales advantage is what you already know. It's time to put it to work."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "This workshop is for business owners and experts who know their business cold but hate feeling like a salesperson."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Leave with your sales plan for 2027"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Know who you'll go after, what you'll say, how you'll reach them, and how you'll follow through. You'll also decide who actually does the work, so the plan doesn't land back on your desk."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What goes into your plan"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your goals and priorities. What you want to achieve, which products or services you'll focus on, and the customers you want to reach."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your authority and message. What you want to be known for, and how to turn your experience and examples into something buyers find when they look you up."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your plan for starting conversations. How you'll use outreach, referrals, existing relationships, and useful content to connect with the right people."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Your follow-up process. What happens after someone responds, asks a question, requests a proposal, or says they're interested, so no opportunity goes quiet."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Who runs it. Quarterly priorities, weekly actions, and an honest look at what you should do yourself and what someone else should handle."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Bonus for attendees"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Everyone who attends gets a free AI Visibility Leak Report. It shows what buyers find when they search for you on Google and in AI tools like ChatGPT, and where you're losing them."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "When"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Friday, December 18, 2026 · 11:00 AM ET · Live on Zoom · 90 minutes"
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

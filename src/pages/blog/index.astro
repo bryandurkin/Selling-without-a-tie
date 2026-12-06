@@ -1,0 +1,58 @@
+---
+// Blog list. Uses the mvpteampro.com intro and card grid sections (site.css). Title and intro are in Site Settings.
+import { getEmDashCollection } from "emdash";
+import Site from "../../layouts/Site.astro";
+import { getSingleton } from "../../utils/content";
+import { SITE_DEFAULTS, SITE_INFO_SLUG } from "../../content/site";
+
+const { data: site } = await getSingleton("site_info", SITE_INFO_SLUG, SITE_DEFAULTS);
+const cursor = Astro.url.searchParams.get("cursor") ?? undefined;
+let posts: Awaited<ReturnType<typeof getEmDashCollection>>["entries"] = [];
+let nextCursor: string | undefined;
+try {
+	const result = await getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 12, cursor });
+	posts = result.entries;
+	nextCursor = result.nextCursor;
+	if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+} catch {
+	// No posts collection yet.
+}
+const date = (d?: Date | null) => d?.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/New_York" });
+---
+
+<Site title={`Blog | ${site.site_name}`} description={site.blog_intro}>
+	<section class="s-intro">
+		<div class="container">
+			<div class="s-intro__body">
+				<div class="s-head s-head--center">
+					<p class="s-eyebrow">Blog</p>
+					<h1 class="s-title">{site.blog_title}</h1>
+					<p class="s-lead">{site.blog_intro}</p>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="s-cards s-soft">
+		<div class="container">
+			{
+				posts.length === 0 ? (
+					<div class="s-intro__body"><p>No posts yet. Check back soon.</p></div>
+				) : (
+					<div class="s-cards__grid">
+						{posts.map((post) => (
+							<article class="s-cards__item">
+								<p class="s-eyebrow">{date((post.data as any).publishedAt)}</p>
+								<h2 class="w-card-title">{(post.data as any).title}</h2>
+								{(post.data as any).excerpt && <p>{(post.data as any).excerpt}</p>}
+								<a class="s-link" href={`/blog/${post.id}`}>
+									Read the post <span aria-hidden="true">&rarr;</span>
+								</a>
+							</article>
+						))}
+					</div>
+				)
+			}
+			{nextCursor && <div class="s-intro__body"><p><a class="s-link" href={`?cursor=${nextCursor}`}>Older posts <span aria-hidden="true">&rarr;</span></a></p></div>}
+		</div>
+	</section>
+</Site>

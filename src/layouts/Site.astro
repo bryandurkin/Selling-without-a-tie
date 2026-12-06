@@ -1,0 +1,119 @@
+---
+// Head, header and footer for every page. Header and footer follow mvpteampro.com (same classes and styles),
+// trimmed for a single-offer page: logo, one "Reserve My Free Seat" button, no menu.
+import { getMenuWithCacheHint } from "emdash";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { getSingleton } from "../utils/content";
+import { SITE_URL } from "../utils/site-url";
+import { reserveLink } from "../utils/workshop";
+import { SITE_DEFAULTS, SITE_INFO_SLUG, FOOTER_MENU, type MenuLink } from "../content/site";
+import { WORKSHOP_DEFAULTS, WORKSHOP_SLUG } from "../content/workshop";
+// Fonts are served from this site, not from Google (same as mvpteampro.com).
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/manrope/800.css";
+import "../styles/site.css";
+import "../styles/workshop.css";
+
+interface Props {
+	title: string;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
+	type?: "website" | "article";
+	publishedTime?: string | null;
+	modifiedTime?: string | null;
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, description, image, canonical: canonicalProp, robots, type = "website", publishedTime, modifiedTime, content } = Astro.props;
+const path = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "");
+const canonical = canonicalProp || SITE_URL + path;
+const shareSource = image || "/assets/photos/bryan-durkin.jpg";
+const shareImage = shareSource.startsWith("/") && !shareSource.startsWith("//") ? SITE_URL + shareSource : shareSource;
+
+async function menu(name: string, fallback: MenuLink[]) {
+	try {
+		const result = await getMenuWithCacheHint(name);
+		if (Astro.cache?.enabled && result.cacheHint) Astro.cache.set(result.cacheHint);
+		const items = result.data?.items as MenuLink[] | undefined;
+		return items?.length ? items : fallback;
+	} catch {
+		return fallback;
+	}
+}
+
+const [siteResult, workshopResult, footer] = await Promise.all([
+	getSingleton("site_info", SITE_INFO_SLUG, SITE_DEFAULTS),
+	getSingleton("workshop", WORKSHOP_SLUG, WORKSHOP_DEFAULTS),
+	menu("footer", FOOTER_MENU),
+]);
+if (Astro.cache?.enabled && siteResult.cacheHint) Astro.cache.set(siteResult.cacheHint as never);
+if (Astro.cache?.enabled && workshopResult.cacheHint) Astro.cache.set(workshopResult.cacheHint as never);
+const site = siteResult.data;
+const workshop = workshopResult.data;
+const reserve = reserveLink(workshop.registration_url, Astro.url.pathname === "/");
+
+const external = (item: MenuLink) => item.target === "_blank" || /^https?:/.test(item.url);
+const logo = { webp: "/assets/logo_mvp_teampro.webp 1x, /assets/logo_mvp_teampro@2x.webp 2x", png: "/assets/logo_mvp_teampro.png 1x, /assets/logo_mvp_teampro@2x.png 2x" };
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: type,
+	title,
+	pageTitle: title,
+	description,
+	canonical,
+	image: shareImage,
+	content,
+	seo: { ogImage: shareImage, robots },
+	articleMeta: { publishedTime, modifiedTime },
+	siteName: site.site_name,
+});
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<slot name="head" />
+		<EmDashHead page={pageCtx} />
+	</head>
+	<body>
+		<EmDashBodyStart page={pageCtx} />
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class="site-header">
+			<div class="container nav-wrap w-nav">
+				<a class="brand" href="/" aria-label={`${site.site_name} home`}>
+					<picture><source type="image/webp" srcset={logo.webp} /><img src="/assets/logo_mvp_teampro.png" srcset={logo.png} width="200" height="34" alt="MVP Team Pro" /></picture>
+				</a>
+				<a class="btn btn-primary nav-cta w-nav__cta" href={reserve} data-cta="header">{workshop.cta_label}</a>
+			</div>
+		</header>
+
+		<main id="main">
+			<slot />
+		</main>
+
+		<footer class="footer">
+			<div class="container footer-top">
+				<div class="footer-brand">
+					<a class="brand" href="/"><picture><source type="image/webp" srcset={logo.webp} /><img src="/assets/logo_mvp_teampro.png" srcset={logo.png} width="200" height="34" alt="MVP Team Pro" /></picture></a>
+					<p>{site.footer_blurb}</p>
+				</div>
+				<nav aria-label="Footer">{footer.map((item) => <a href={item.url} target={external(item) ? "_blank" : undefined} rel={external(item) ? "noopener" : undefined} aria-label={external(item) ? `${item.label} (opens in a new tab)` : undefined}>{item.label}</a>)}</nav>
+			</div>
+			<div class="container footer-bottom">
+				<span>{site.copyright}</span>
+			</div>
+		</footer>
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

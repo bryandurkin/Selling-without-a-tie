@@ -1,0 +1,60 @@
+---
+// One blog post, followed by the mvpteampro.com call-to-action band pointing to the workshop.
+import { getEmDashEntry, getSeoMeta, decodeSlug } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Site from "../../layouts/Site.astro";
+import { getSingleton } from "../../utils/content";
+import { reserveLink, eventDetails } from "../../utils/workshop";
+import { SITE_DEFAULTS, SITE_INFO_SLUG } from "../../content/site";
+import { WORKSHOP_DEFAULTS, WORKSHOP_SLUG } from "../../content/workshop";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.redirect("/404");
+const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
+if (!post) return Astro.redirect("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const [{ data: site }, { data: w }] = await Promise.all([
+	getSingleton("site_info", SITE_INFO_SLUG, SITE_DEFAULTS),
+	getSingleton("workshop", WORKSHOP_SLUG, WORKSHOP_DEFAULTS),
+]);
+const data = post.data as any;
+const seo = getSeoMeta(post, { siteTitle: site.site_name, siteUrl: Astro.url.origin, path: `/blog/${slug}` });
+const published = data.publishedAt?.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/New_York" });
+const details = eventDetails(w);
+---
+
+<Site
+	title={`${data.title} | ${site.site_name}`}
+	description={seo.description}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	image={data.featured_image?.src}
+	type="article"
+	publishedTime={data.publishedAt?.toISOString()}
+	modifiedTime={data.updatedAt?.toISOString()}
+	content={{ collection: "posts", id: data.id, slug }}
+>
+	<article class="s-intro">
+		<div class="container">
+			<div class="s-intro__body">
+				<div class="s-head s-head--center">
+					{published && <p class="s-eyebrow">{published}</p>}
+					<h1 class="s-title" {...post.edit.title}>{data.title}</h1>
+				</div>
+				{data.featured_image && <div class="w-post__image" {...post.edit.featured_image}><Image image={data.featured_image} /></div>}
+				<div class="w-post__body" {...post.edit.content}><PortableText value={data.content} /></div>
+				<p><a class="s-link" href="/blog">Back to the blog <span aria-hidden="true">&rarr;</span></a></p>
+			</div>
+		</div>
+	</article>
+	<section class="s-cta">
+		<div class="container s-cta__grid">
+			<div class="s-cta__copy">
+				<h2>{w.hero_eyebrow}: {w.hero_kicker.charAt(0).toLowerCase() + w.hero_kicker.slice(1)}</h2>
+				<p>{details.join(" · ")}</p>
+			</div>
+			<div class="s-cta__action"><a class="btn btn-white" href={reserveLink(w.registration_url, false)} data-cta="blog">{w.cta_label}</a></div>
+		</div>
+	</section>
+</Site>

@@ -1,0 +1,18 @@
+---
+import Site from "../layouts/Site.astro";
+Astro.response.status = 404;
+---
+
+<Site title="Page not found | Selling Without a Tie" robots="noindex">
+	<section class="s-intro">
+		<div class="container">
+			<div class="s-intro__body">
+				<div class="s-head s-head--center">
+					<h1 class="s-title">Page not found</h1>
+					<p class="s-lead">That page is not here. Head back to the workshop page or the blog.</p>
+				</div>
+				<p><a class="btn btn-primary" href="/">Go to the workshop</a> <a class="btn btn-secondary" href="/blog">Read the blog</a></p>
+			</div>
+		</div>
+	</section>
+</Site>

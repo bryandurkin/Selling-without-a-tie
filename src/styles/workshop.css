@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Selling Without a Tie: landing page sections (.w-*).
+   Built on the mvpteampro.com design system in site.css. Colors, radius and
+   shadows come only from its :root tokens; no typed-in colors here.
+   ========================================================================== */
+
+/* Header: logo and one button, no menu */
+.w-nav{grid-template-columns:1fr auto;min-height:74px}
+@media(max-width:520px){.w-nav .nav-cta{display:inline-flex;min-height:44px;padding:10px 14px;font-size:.875rem}.w-nav .brand img{width:132px}}
+
+.w-center{text-align:center}
+.w-center>*{margin-inline:auto}
+.w-display{margin:0;font-size:clamp(2rem,4vw,3.25rem);line-height:1.08;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.w-display span{color:var(--brand)}
+.w-btn-lg{min-height:56px;padding:16px 36px;font-size:1.125rem}
+.w-fine{margin:14px 0 0;font-size:var(--fs-small);color:var(--muted)}
+
+/* 1. Hero */
+.w-hero{padding:56px 0 64px;border-bottom:2px solid var(--ink)}
+.w-hero__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.w-hero__eyebrow{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase;color:var(--brand)}
+.w-hero__kicker{margin:6px 0 0;font-size:1.25rem;font-weight:700;color:var(--ink)}
+.w-hero__details{display:flex;flex-wrap:wrap;gap:4px 8px;margin:8px 0 0;font-size:var(--fs-body);color:var(--text)}
+.w-hero__sep{color:var(--muted)}
+.w-hero h1{margin:24px 0 20px;font-size:clamp(2.5rem,5.6vw,4.75rem);line-height:1.02;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.w-hero h1 span{color:var(--brand)}
+.w-hero__subhead{margin:0 0 14px;font-size:clamp(1.25rem,1.8vw,1.5rem);font-weight:700;line-height:1.25;letter-spacing:-.015em;color:var(--ink)}
+.w-hero__text{max-width:600px;margin:0 0 12px;font-size:1.0625rem;line-height:1.6}
+.w-hero__media img{width:100%;height:auto;aspect-ratio:1000/860;object-fit:cover;object-position:50% 20%;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* 2. Outcome */
+.w-outcome{padding:64px 0}
+.w-outcome__text{max-width:760px;margin:18px auto 28px;font-size:1.125rem;line-height:1.6}
+
+/* 3. Plan */
+.w-plan{padding:64px 0}
+.w-plan__list{list-style:none;margin:24px 0 0;padding:0}
+.w-plan__item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:start;padding:20px 0}
+.w-plan__item+.w-plan__item{border-top:1px solid var(--line)}
+.w-plan__num{padding-right:20px;border-right:2px solid var(--line);font-size:2.5rem;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--brand)}
+.w-plan__item h3{margin:0 0 4px;font-size:1.25rem;line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.w-plan__item p{margin:0;font-size:var(--fs-body);line-height:1.55;color:var(--text)}
+
+/* 4. Attendee bonus */
+.w-bonus{padding:56px 0;background:var(--band);color:var(--on-dark)}
+.w-bonus__grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+.w-bonus__eyebrow{font-size:1.125rem;letter-spacing:0;text-transform:none;color:var(--accent-light)}
+.w-bonus h2{margin:0 0 14px;font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;font-weight:800;letter-spacing:-.03em;color:var(--on-dark)}
+.w-bonus p:not(.s-eyebrow){max-width:640px;margin:0;font-size:1.0625rem;line-height:1.6;color:var(--on-dark)}
+.w-bonus__art{width:100%;max-width:300px;height:auto;justify-self:center}
+
+/* 5. About Bryan */
+.w-about{padding:64px 0}
+.w-about__body{max-width:900px;margin-top:18px;padding-left:24px;border-left:4px solid var(--brand)}
+.w-about__body p{margin:0 0 14px;font-size:1.0625rem;line-height:1.65}
+.w-about__body p:last-child{margin-bottom:0}
+
+/* 6. Closing */
+.w-closing{padding:64px 0 72px}
+.w-closing__lead{max-width:760px;margin:0 auto 14px;font-size:1.125rem;color:var(--text)}
+.w-closing .w-display{max-width:1000px;margin-bottom:28px}
+.w-closing__logo{display:block;width:150px;height:auto;margin:36px auto 0}
+
+/* Blog cover images: same frame as the hero portrait */
+.w-post__image img{width:100%;height:auto;margin:24px 0;border-radius:var(--radius)}
+.w-post__body{text-align:left}
+.w-post__body h2{margin:32px 0 8px;font-size:1.5rem;color:var(--ink)}
+.w-post__body p,.w-post__body li{font-size:1.0625rem;line-height:1.7}
+
+@media(max-width:780px){
+  .w-hero{padding:32px 0 44px}
+  .w-hero__grid{grid-template-columns:1fr;gap:28px}
+  .w-outcome,.w-plan,.w-about,.w-closing{padding:44px 0}
+  .w-plan__item{grid-template-columns:56px minmax(0,1fr);gap:14px}
+  .w-plan__num{padding-right:12px;font-size:1.75rem}
+  .w-bonus{padding:44px 0}
+  .w-bonus__grid{grid-template-columns:1fr;gap:24px}
+  .w-bonus__art{max-width:200px;justify-self:start}
+  .w-about__body{padding-left:16px}
+  .w-btn-lg{width:100%;max-width:420px}
+}
+.w-card-title{margin:12px 0 8px;font-size:1.125rem;line-height:1.25;color:var(--ink)}

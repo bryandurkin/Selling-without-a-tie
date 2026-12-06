@@ -1,0 +1,114 @@
+---
+// Selling Without a Tie landing page. Section order follows the handoff mockup:
+// hero, 2027 outcome, five-part plan, attendee bonus, About Bryan, closing.
+// Every word comes from the "Workshop Page" entry in the admin (defaults in src/content/workshop.ts).
+import Site from "../layouts/Site.astro";
+import { getSingleton } from "../utils/content";
+import { reserveLink, eventDetails, seatLine, inline } from "../utils/workshop";
+import { WORKSHOP_DEFAULTS, WORKSHOP_SLUG } from "../content/workshop";
+
+const { data: w, edit, cacheHint } = await getSingleton("workshop", WORKSHOP_SLUG, WORKSHOP_DEFAULTS);
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint as never);
+
+const reserve = reserveLink(w.registration_url, true);
+const registrationOpen = Boolean(w.registration_url.trim());
+const details = eventDetails(w);
+const seats = seatLine(w.seat_limit_text, w.seat_limit);
+const pad = (i: number) => String(i + 1).padStart(2, "0");
+---
+
+<Site title={w.seo_title} description={w.seo_description} image={w.hero_image}>
+	<!-- 1. Hero -->
+	<section class="w-hero">
+		<div class="container w-hero__grid">
+			<div class="w-hero__copy">
+				<p class="w-hero__eyebrow" {...edit.hero_eyebrow}>{w.hero_eyebrow}</p>
+				<p class="w-hero__kicker" {...edit.hero_kicker}>{w.hero_kicker}</p>
+				{
+					details.length > 0 && (
+						<p class="w-hero__details">
+							{details.map((d, i) => (
+								<>
+									{i > 0 && <span class="w-hero__sep" aria-hidden="true">·</span>}
+									<span>{d}</span>
+								</>
+							))}
+						</p>
+					)
+				}
+				<h1>
+					{w.hero_title} <span>{w.hero_title_accent}</span>
+				</h1>
+				<p class="w-hero__subhead" {...edit.hero_subhead}>{w.hero_subhead}</p>
+				{w.hero_text.map((p) => <p class="w-hero__text">{p.paragraph}</p>)}
+			</div>
+			<div class="w-hero__media">
+				<img src={w.hero_image} alt={w.hero_image_alt} width="1000" height="860" fetchpriority="high" />
+			</div>
+		</div>
+	</section>
+
+	<!-- 2. Outcome -->
+	<section class="w-outcome s-soft">
+		<div class="container w-center">
+			<h2 class="w-display">{w.outcome_title} <span>{w.outcome_title_accent}</span></h2>
+			<p class="w-outcome__text" {...edit.outcome_text}>{w.outcome_text}</p>
+			<a class="btn btn-primary w-btn-lg" href={reserve} data-cta="outcome">{w.cta_label}</a>
+			{seats && <p class="w-fine">{seats}</p>}
+		</div>
+	</section>
+
+	<!-- 3. Plan -->
+	<section class="w-plan">
+		<div class="container">
+			<h2 class="s-title" {...edit.plan_title}>{w.plan_title}</h2>
+			<ol class="w-plan__list">
+				{
+					w.plan_items.map((item, i) => (
+						<li class="w-plan__item">
+							<span class="w-plan__num" aria-hidden="true">{pad(i)}</span>
+							<div>
+								<h3>{item.heading}</h3>
+								<p>{item.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<!-- 4. Attendee bonus -->
+	<section class="w-bonus">
+		<div class="container w-bonus__grid">
+			<div>
+				<p class="s-eyebrow w-bonus__eyebrow" {...edit.bonus_eyebrow}>{w.bonus_eyebrow}</p>
+				<h2 {...edit.bonus_title}>{w.bonus_title}</h2>
+				<p {...edit.bonus_text}>{w.bonus_text}</p>
+			</div>
+			<img class="w-bonus__art" src={w.bonus_image} alt="" width="720" height="688" loading="lazy" />
+		</div>
+	</section>
+
+	<!-- 5. About Bryan -->
+	<section class="w-about">
+		<div class="container">
+			<h2 class="s-title" {...edit.about_title}>{w.about_title}</h2>
+			<div class="w-about__body">
+				{w.about_text.map((p) => <p set:html={inline(p.paragraph)} />)}
+			</div>
+		</div>
+	</section>
+
+	<!-- 6. Closing -->
+	<section class="w-closing s-soft" id="register">
+		<div class="container w-center">
+			<p class="w-closing__lead" {...edit.closing_lead}>{w.closing_lead}</p>
+			<h2 class="w-display">{w.closing_title} <span>{w.closing_title_accent}</span></h2>
+			<a class="btn btn-primary w-btn-lg" href={reserve} data-cta="closing">{w.cta_label}</a>
+			{!registrationOpen && <p class="w-fine" {...edit.registration_pending_note}>{w.registration_pending_note}</p>}
+			{registrationOpen && seats && <p class="w-fine">{seats}</p>}
+			<picture><source type="image/webp" srcset="/assets/logo_mvp_teampro.webp 1x, /assets/logo_mvp_teampro@2x.webp 2x" /><img class="w-closing__logo" src="/assets/logo_mvp_teampro.png" width="200" height="34" alt="MVP Team Pro" loading="lazy" /></picture>
+		</div>
+	</section>
+</Site>
