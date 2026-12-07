@@ -11,8 +11,8 @@
 		{
 			"binding": "DB",
 			"database_name": "selling-without-a-tie",
-			// Filled in when the D1 database is created in Cloudflare.
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			// Created 2026-12-07.
+			"database_id": "7f62e7fc-eedf-4dae-914f-bc191377faac",
 		},
 	],
 	"r2_buckets": [
