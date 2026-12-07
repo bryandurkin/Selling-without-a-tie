@@ -1,11 +1,19 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	// Selling Without a Tie. `npm run deploy` builds and deploys this Worker.
-	// sellingwithoutatie.com is attached as a custom domain at launch (not yet).
+	// Live on sellingwithoutatie.com (www redirects to it in src/middleware.ts).
 	"name": "selling-without-a-tie",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-09-01",
 	"compatibility_flags": ["nodejs_compat"],
+	"routes": [
+		{ "pattern": "sellingwithoutatie.com", "custom_domain": true },
+		{ "pattern": "www.sellingwithoutatie.com", "custom_domain": true },
+	],
+	// The site's public address, used by the admin for logins and links.
+	"vars": {
+		"EMDASH_SITE_URL": "https://sellingwithoutatie.com",
+	},
 	"account_id": "594ade48ec9242b1983098f705ce2865",
 	"d1_databases": [
 		{
