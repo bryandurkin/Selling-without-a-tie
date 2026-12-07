@@ -17,8 +17,13 @@ export const WORKSHOP_DEFAULTS = {
 	event_duration: "90 minutes",
 	seat_limit: "",
 
-	// Registration: every "Reserve My Free Seat" button goes here. Paste the GHL form or page link when ready.
-	// While empty, the buttons scroll to the closing section and a "registration opens soon" note shows.
+	// Registration. The GHL form (Springboard sub-account, "Selling Without a Tie - Dec 18 Registration")
+	// is embedded in the closing section, and every "Reserve My Free Seat" button scrolls to it.
+	// registration_url, if set, sends the buttons to an outside page instead.
+	// With neither set, the buttons scroll to the closing section and a "registration opens soon" note shows.
+	registration_form_id: "aEwoilQIZSOD2QdUzf7s",
+	registration_form_host: "https://link.springboardcrm.com",
+	registration_form_title: "Reserve your free seat",
 	registration_url: "",
 	registration_pending_note: "Registration opens soon. Check back here to reserve your seat.",
 	cta_label: "Reserve My Free Seat",

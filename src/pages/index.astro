@@ -11,7 +11,9 @@ const { data: w, edit, cacheHint } = await getSingleton("workshop", WORKSHOP_SLU
 if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint as never);
 
 const reserve = reserveLink(w.registration_url, true);
-const registrationOpen = Boolean(w.registration_url.trim());
+const formId = w.registration_form_id.trim();
+const formHost = w.registration_form_host.trim().replace(/\/$/, "");
+const registrationOpen = Boolean(formId || w.registration_url.trim());
 const details = eventDetails(w);
 const seats = seatLine(w.seat_limit_text, w.seat_limit);
 const pad = (i: number) => String(i + 1).padStart(2, "0");
@@ -105,7 +107,33 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
 		<div class="container w-center">
 			<p class="w-closing__lead" {...edit.closing_lead}>{w.closing_lead}</p>
 			<h2 class="w-display">{w.closing_title} <span>{w.closing_title_accent}</span></h2>
-			<a class="btn btn-primary w-btn-lg" href={reserve} data-cta="closing">{w.cta_label}</a>
+			{
+				formId ? (
+					<div class="w-form">
+						<h3 class="w-form__title">{w.registration_form_title}</h3>
+						<iframe
+							src={`${formHost}/widget/form/${formId}`}
+							id={`inline-${formId}`}
+							class="w-form__frame"
+							data-layout="{'id':'INLINE'}"
+							data-trigger-type="alwaysShow"
+							data-trigger-value=""
+							data-activation-type="alwaysActivated"
+							data-activation-value=""
+							data-deactivation-type="neverDeactivate"
+							data-deactivation-value=""
+							data-form-name={w.registration_form_title}
+							data-layout-iframe-id={`inline-${formId}`}
+							data-form-id={formId}
+							title={`${w.registration_form_title} registration form`}
+							loading="lazy"
+						/>
+						<script is:inline src={`${formHost}/js/form_embed.js`} async />
+					</div>
+				) : (
+					<a class="btn btn-primary w-btn-lg" href={reserve} data-cta="closing">{w.cta_label}</a>
+				)
+			}
 			{!registrationOpen && <p class="w-fine" {...edit.registration_pending_note}>{w.registration_pending_note}</p>}
 			{registrationOpen && seats && <p class="w-fine">{seats}</p>}
 			<picture><source type="image/webp" srcset="/assets/logo_mvp_teampro.webp 1x, /assets/logo_mvp_teampro@2x.webp 2x" /><img class="w-closing__logo" src="/assets/logo_mvp_teampro.png" width="200" height="34" alt="MVP Team Pro" loading="lazy" /></picture>

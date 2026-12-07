@@ -98,8 +98,23 @@
 					"type": "string"
 				},
 				{
+					"slug": "registration_form_id",
+					"label": "GHL form ID (embedded in the closing section; every Reserve button scrolls to it)",
+					"type": "string"
+				},
+				{
+					"slug": "registration_form_host",
+					"label": "GHL form address (white-label domain)",
+					"type": "string"
+				},
+				{
+					"slug": "registration_form_title",
+					"label": "Heading above the registration form",
+					"type": "string"
+				},
+				{
 					"slug": "registration_url",
-					"label": "Registration link (GHL form or page). Every Reserve button goes here",
+					"label": "Outside registration page (only if not using the embedded GHL form)",
 					"type": "string"
 				},
 				{
@@ -351,6 +366,9 @@
 					"event_format": "Live on Zoom",
 					"event_duration": "90 minutes",
 					"seat_limit": "",
+					"registration_form_id": "aEwoilQIZSOD2QdUzf7s",
+					"registration_form_host": "https://link.springboardcrm.com",
+					"registration_form_title": "Reserve your free seat",
 					"registration_url": "",
 					"registration_pending_note": "Registration opens soon. Check back here to reserve your seat.",
 					"cta_label": "Reserve My Free Seat",

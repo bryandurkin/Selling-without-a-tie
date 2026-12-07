@@ -50,6 +50,9 @@ export interface Workshop {
   event_format?: string;
   event_duration?: string;
   seat_limit?: string;
+  registration_form_id?: string;
+  registration_form_host?: string;
+  registration_form_title?: string;
   registration_url?: string;
   registration_pending_note?: string;
   cta_label?: string;

@@ -12,7 +12,7 @@ All visible page text lives in EmDash and is editable in the admin (/_emdash/adm
 - Footer menu (menu `footer`).
 
 ## Registration
-Every "Reserve My Free Seat" button reads the Workshop Page `registration_url`. While it is empty, buttons scroll to the closing section and a "registration opens soon" note shows. Never fake a successful registration.
+The GHL form "Selling Without a Tie - Dec 18 Registration" (Springboard sub-account, form ID in the Workshop Page `registration_form_id`) is embedded in the closing section (#register), and every "Reserve My Free Seat" button scrolls to it. Submissions, the `swat-dec18` tag, confirmation emails and reminders are handled in GHL. If `registration_url` is set instead, the buttons go to that page. With neither, a "registration opens soon" note shows. Never fake a successful registration.
 
 ## Design
 src/styles/site.css is copied from mvpteampro.com unchanged. Page-specific sections are in src/styles/workshop.css (.w-*) and use only site.css tokens. Manrope is served from this site via @fontsource.

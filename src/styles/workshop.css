@@ -61,6 +61,11 @@
 .w-closing .w-display{max-width:1000px;margin-bottom:28px}
 .w-closing__logo{display:block;width:150px;height:auto;margin:36px auto 0}
 
+/* Registration form (GHL embed) in the closing section */
+.w-form{max-width:640px;margin:8px auto 0;padding:28px 24px 12px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow-card);text-align:left}
+.w-form__title{margin:0 0 8px;font-size:1.375rem;line-height:1.2;color:var(--ink);text-align:center}
+.w-form__frame{display:block;width:100%;min-height:520px;border:0}
+
 /* Blog cover images: same frame as the hero portrait */
 .w-post__image img{width:100%;height:auto;margin:24px 0;border-radius:var(--radius)}
 .w-post__body{text-align:left}
