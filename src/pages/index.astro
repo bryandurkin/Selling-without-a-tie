@@ -13,7 +13,8 @@ if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint as never);
 const reserve = reserveLink(w.registration_url, true);
 const formId = w.registration_form_id.trim();
 const formHost = w.registration_form_host.trim().replace(/\/$/, "");
-const registrationOpen = Boolean(formId || w.registration_url.trim());
+const formPage = formId ? `${formHost}/widget/form/${formId}` : "";
+const registrationOpen =Boolean(formId || w.registration_url.trim());
 const details = eventDetails(w);
 const seats = seatLine(w.seat_limit_text, w.seat_limit);
 const pad = (i: number) => String(i + 1).padStart(2, "0");
@@ -111,6 +112,12 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
 				formId ? (
 					<div class="w-form">
 						<h3 class="w-form__title">{w.registration_form_title}</h3>
+						<!-- Phones and tablets get a button that opens the form as its own page: the form's spam check fails inside an embedded frame on iPhone and iPad. -->
+						<div class="w-form__open">
+							<a class="btn btn-primary w-btn-lg" href={formPage} data-cta="closing">{w.cta_label}</a>
+							<p class="w-fine">Opens the short registration form.</p>
+						</div>
+						<div class="w-form__embed">
 						<iframe
 							src={`${formHost}/widget/form/${formId}`}
 							id={`inline-${formId}`}
@@ -129,6 +136,8 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
 							loading="lazy"
 						/>
 						<script is:inline src={`${formHost}/js/form_embed.js`} async />
+						<p class="w-fine">Form not working? <a href={formPage}>Open it on its own page</a>.</p>
+						</div>
 					</div>
 				) : (
 					<a class="btn btn-primary w-btn-lg" href={reserve} data-cta="closing">{w.cta_label}</a>

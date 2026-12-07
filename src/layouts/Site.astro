@@ -57,6 +57,10 @@ if (Astro.cache?.enabled && workshopResult.cacheHint) Astro.cache.set(workshopRe
 const site = siteResult.data;
 const workshop = workshopResult.data;
 const reserve = reserveLink(workshop.registration_url, Astro.url.pathname === "/");
+// The registration form's own page. On phones and tablets every "Reserve" button goes straight there,
+// because the embedded form's spam check fails on iPhone and iPad (see the closing section of index.astro).
+const formId = workshop.registration_form_id.trim();
+const formPage = formId && !workshop.registration_url.trim() ? `${workshop.registration_form_host.trim().replace(/\/$/, "")}/widget/form/${formId}` : "";
 
 const external = (item: MenuLink) => item.target === "_blank" || /^https?:/.test(item.url);
 const logo = { webp: "/assets/logo_mvp_teampro.webp 1x, /assets/logo_mvp_teampro@2x.webp 2x", png: "/assets/logo_mvp_teampro.png 1x, /assets/logo_mvp_teampro@2x.png 2x" };
@@ -114,6 +118,15 @@ const pageCtx = createPublicPageContext({
 				<span>{site.copyright}</span>
 			</div>
 		</footer>
+		{
+			formPage && (
+				<script is:inline define:vars={{ formPage }}>
+					if (matchMedia("(hover: none), (pointer: coarse)").matches) {
+						document.querySelectorAll("a[data-cta]").forEach((a) => (a.href = formPage));
+					}
+				</script>
+			)
+		}
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>

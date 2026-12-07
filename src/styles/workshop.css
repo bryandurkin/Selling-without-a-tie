@@ -85,3 +85,13 @@
   .w-btn-lg{width:100%;max-width:420px}
 }
 .w-card-title{margin:12px 0 8px;font-size:1.125rem;line-height:1.25;color:var(--ink)}
+
+/* Registration on phones and tablets: a button to the form's own page instead of the embed.
+   GHL's spam check fails inside an embedded frame on iPhone and iPad, so touch screens never get the frame. */
+.w-form__open{display:none;text-align:center;padding-bottom:16px}
+.w-form__open .w-btn-lg{margin-top:8px}
+.w-form__embed .w-fine{text-align:center;margin-bottom:12px}
+@media (hover:none),(pointer:coarse){
+  .w-form__open{display:block}
+  .w-form__embed{display:none}
+}
