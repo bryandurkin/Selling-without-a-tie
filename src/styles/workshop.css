@@ -56,7 +56,7 @@
 .w-about__body p:last-child{margin-bottom:0}
 
 /* 6. Closing */
-.w-closing{padding:64px 0 72px}
+.w-closing{padding:64px 0 72px;scroll-margin-top:72px}
 .w-closing__lead{max-width:760px;margin:0 auto 14px;font-size:1.125rem;color:var(--text)}
 .w-closing .w-display{max-width:1000px;margin-bottom:28px}
 .w-closing__logo{display:block;width:150px;height:auto;margin:36px auto 0}
