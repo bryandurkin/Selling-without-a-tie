@@ -2,7 +2,7 @@
 // Run after changing a defaults file:  npm run seed
 import { writeFileSync } from "node:fs";
 import { WORKSHOP_DEFAULTS, WORKSHOP_SLUG } from "../src/content/workshop.ts";
-import { SITE_DEFAULTS, SITE_INFO_SLUG, FOOTER_MENU } from "../src/content/site.ts";
+import { SITE_DEFAULTS, SITE_INFO_SLUG, HEADER_MENU, FOOTER_MENU } from "../src/content/site.ts";
 
 // Friendlier admin labels where the field name alone is unclear.
 const LABELS: Record<string, string> = {
@@ -73,7 +73,7 @@ const seed = {
 			],
 		},
 	],
-	menus: [{ name: "footer", label: "Footer menu", items: FOOTER_MENU.map((i) => ({ type: "custom", label: i.label, url: i.url, ...(i.target ? { target: i.target } : {}) })) }],
+	menus: [{ name: "primary", label: "Header menu", items: HEADER_MENU.map((i) => ({ type: "custom", label: i.label, url: i.url })) }, { name: "footer", label: "Footer menu", items: FOOTER_MENU.map((i) => ({ type: "custom", label: i.label, url: i.url, ...(i.target ? { target: i.target } : {}) })) }],
 	content: {
 		site_info: [{ id: "site-main", slug: SITE_INFO_SLUG, status: "published", data: SITE_DEFAULTS }],
 		workshop: [{ id: "workshop-main", slug: WORKSHOP_SLUG, status: "published", data: { title: "Selling Without a Tie", ...WORKSHOP_DEFAULTS } }],

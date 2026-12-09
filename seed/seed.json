@@ -315,6 +315,22 @@
 	],
 	"menus": [
 		{
+			"name": "primary",
+			"label": "Header menu",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Workshop",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/blog"
+				}
+			]
+		},
+		{
 			"name": "footer",
 			"label": "Footer menu",
 			"items": [

@@ -4,9 +4,12 @@
    shadows come only from its :root tokens; no typed-in colors here.
    ========================================================================== */
 
-/* Header: logo and one button, no menu */
-.w-nav{grid-template-columns:1fr auto;min-height:74px}
-@media(max-width:520px){.w-nav .nav-cta{display:inline-flex;min-height:44px;padding:10px 14px;font-size:.875rem}.w-nav .brand img{width:132px}}
+/* Header: logo, a short menu (Workshop, Blog) and one button */
+.w-nav{grid-template-columns:1fr auto auto;gap:18px;min-height:74px}
+.w-nav__links{display:flex;align-items:center;gap:4px}
+.w-nav__links .nav-link{min-height:44px;width:auto;padding:0 12px;font-size:.9375rem}
+.w-nav__links .nav-link[aria-current="page"]{color:var(--brand)}
+@media(max-width:520px){.w-nav{gap:8px}.w-nav__links .nav-link{padding:0 6px;font-size:.875rem}.w-nav__links .nav-link:first-child{display:none}.w-nav .nav-cta{display:inline-flex;min-height:44px;padding:10px 14px;font-size:.875rem}.w-nav .brand img{width:132px}}
 
 .w-center{text-align:center}
 .w-center>*{margin-inline:auto}

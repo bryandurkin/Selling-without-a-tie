@@ -18,6 +18,12 @@ export interface MenuLink {
 	target?: string | null;
 }
 
+// Header links, shown next to the logo. Used until a "primary" menu is created in the admin.
+export const HEADER_MENU: MenuLink[] = [
+	{ label: "Workshop", url: "/" },
+	{ label: "Blog", url: "/blog" },
+];
+
 // Used until the "footer" menu is filled in the admin.
 export const FOOTER_MENU: MenuLink[] = [
 	{ label: "Workshop", url: "/" },

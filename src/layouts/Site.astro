@@ -7,7 +7,7 @@ import { createPublicPageContext } from "emdash/page";
 import { getSingleton } from "../utils/content";
 import { SITE_URL } from "../utils/site-url";
 import { reserveLink } from "../utils/workshop";
-import { SITE_DEFAULTS, SITE_INFO_SLUG, FOOTER_MENU, type MenuLink } from "../content/site";
+import { SITE_DEFAULTS, SITE_INFO_SLUG, HEADER_MENU, FOOTER_MENU, type MenuLink } from "../content/site";
 import { WORKSHOP_DEFAULTS, WORKSHOP_SLUG } from "../content/workshop";
 // Fonts are served from this site, not from Google (same as mvpteampro.com).
 import "@fontsource/manrope/400.css";
@@ -47,9 +47,10 @@ async function menu(name: string, fallback: MenuLink[]) {
 	}
 }
 
-const [siteResult, workshopResult, footer] = await Promise.all([
+const [siteResult, workshopResult, header, footer] = await Promise.all([
 	getSingleton("site_info", SITE_INFO_SLUG, SITE_DEFAULTS),
 	getSingleton("workshop", WORKSHOP_SLUG, WORKSHOP_DEFAULTS),
+	menu("primary", HEADER_MENU),
 	menu("footer", FOOTER_MENU),
 ]);
 if (Astro.cache?.enabled && siteResult.cacheHint) Astro.cache.set(siteResult.cacheHint as never);
@@ -98,6 +99,12 @@ const pageCtx = createPublicPageContext({
 				<a class="brand" href="/" aria-label={`${site.site_name} home`}>
 					<picture><source type="image/webp" srcset={logo.webp} /><img src="/assets/logo_mvp_teampro.png" srcset={logo.png} width="200" height="34" alt="MVP Team Pro" /></picture>
 				</a>
+				<nav class="w-nav__links" aria-label="Main">
+					{header.map((item) => {
+						const here = item.url === "/" ? Astro.url.pathname === "/" : Astro.url.pathname.startsWith(item.url);
+						return <a class="nav-link" href={item.url} aria-current={here ? "page" : undefined} target={external(item) ? "_blank" : undefined} rel={external(item) ? "noopener" : undefined}>{item.label}</a>;
+					})}
+				</nav>
 				<a class="btn btn-primary nav-cta w-nav__cta" href={reserve} data-cta="header">{workshop.cta_label}</a>
 			</div>
 		</header>
